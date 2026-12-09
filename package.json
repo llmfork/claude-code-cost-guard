@@ -1,0 +1,26 @@
+{
+  "name": "@llmfork/starter-claude-code-cost-guard",
+  "version": "0.1.0",
+  "description": "TypeScript-first Claude Code & Cline Anthropic-mode cost-guard cookbook with KV-cache hygiene, 200K Cliff Guard, and subagent isolation",
+  "type": "module",
+  "license": "MIT",
+  "homepage": "https://llmfork.com/agents/claude-code",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/llmfork/claude-code-cost-guard.git"
+  },
+  "keywords": ["claude-code", "cline", "anthropic", "kv-cache", "llm-gateway", "llmfork", "ai-agents"],
+  "private": true,
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "start": "tsx --env-file-if-exists=.env src/index.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}
