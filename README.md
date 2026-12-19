@@ -30,6 +30,7 @@ This TypeScript-first cookbook shows how to run `Claude Code` and `Cline` (Anthr
    - **Common headers:** `X-LLMFork-Cache-Ratio` (observed cache-read share `0.00–1.00`, cumulative in RAM on SSE and per-request on non-SSE, letting you audit real cache hits against silent `1.00x` billing), `X-LLMFork-Upstream-Class` (commercial upstream pool class — reports pool tier only; it does not prove model identity or prevent billing), and `X-LLMFork-Loop-Saved-Uusd`.
    - **Model integrity:** Strict canonical matching (`ZERO silent downgrades`) + conditional `X-LLMFork-Resolved-Model` (when opting into `llmfork/budget-guard`).
    - **Zero-cost `llmfork/ping` (`$0.00`):** `verifyDryRunPing()` validates `POST /v1/messages` at `$0.00` balance and inspects `X-LLMFork-Mode: dry_run`, `X-LLMFork-Cost-Uusd: 0`, and `X-LLMFork-Settlement-Status: PING_FREE`.
+5. **Branch-Scoped Task Budget Passes (`59` Models / `17` Labs):** Mint per-branch keys with `maxSpendUusd` caps so runaway loops halt cleanly on `HTTP 402` (`key_spend_cap_exceeded`) before upstream dispatch, then use **In-Place Extend** in the Console to continue without rotating keys or breaking your KV-cache prefix.
 
 ### Cline (Anthropic Mode) Config
 
